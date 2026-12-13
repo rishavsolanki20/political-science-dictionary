@@ -1,8 +1,8 @@
 {
-  "version": "0.3.0",
+  "version": "0.3.1",
   "targetTotal": 3450,
   "completedTotal": 86,
-  "currentBatch": "Responsive All-Device UI Upgrade & Thinker Profile Support",
+  "currentBatch": "Vercel Hosting Configuration & Metadata Polish",
   "nextBatch": "Batch A-1 (Remaining Letter A entries)",
   "letters": {
     "A": { "target": 230, "completed": 40 },
