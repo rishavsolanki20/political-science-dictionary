@@ -1,0 +1,42 @@
+{
+  "version": "0.3.0",
+  "targetTotal": 3450,
+  "completedTotal": 86,
+  "currentBatch": "Responsive All-Device UI Upgrade & Thinker Profile Support",
+  "nextBatch": "Batch A-1 (Remaining Letter A entries)",
+  "letters": {
+    "A": { "target": 230, "completed": 40 },
+    "B": { "target": 160, "completed": 2 },
+    "C": { "target": 320, "completed": 7 },
+    "D": { "target": 210, "completed": 4 },
+    "E": { "target": 170, "completed": 3 },
+    "F": { "target": 150, "completed": 4 },
+    "G": { "target": 130, "completed": 1 },
+    "H": { "target": 110, "completed": 1 },
+    "I": { "target": 190, "completed": 2 },
+    "J": { "target": 70, "completed": 1 },
+    "K": { "target": 50, "completed": 0 },
+    "L": { "target": 150, "completed": 1 },
+    "M": { "target": 190, "completed": 1 },
+    "N": { "target": 120, "completed": 3 },
+    "O": { "target": 75, "completed": 1 },
+    "P": { "target": 310, "completed": 7 },
+    "Q": { "target": 25, "completed": 2 },
+    "R": { "target": 180, "completed": 1 },
+    "S": { "target": 300, "completed": 3 },
+    "T": { "target": 120, "completed": 0 },
+    "U": { "target": 65, "completed": 0 },
+    "V": { "target": 50, "completed": 0 },
+    "W": { "target": 45, "completed": 2 },
+    "X": { "target": 5, "completed": 0 },
+    "Y": { "target": 10, "completed": 0 },
+    "Z": { "target": 15, "completed": 0 }
+  },
+  "completedBatches": [
+    "Starter 20 terms (v0.1.0)",
+    "CDS/AFCAT +30 expansion (v0.1.1)",
+    "Master Index & A-Z Distribution (v0.2.0-plan)",
+    "README documentation (v0.2.1)",
+    "All-device responsive UI & Thinker profile support (v0.3.0)"
+  ]
+}

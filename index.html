@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1e3a8a">
+  <title>Political Science Dictionary</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <p class="eyebrow">Academic Reference</p>
+        <h1>Political Science Dictionary</h1>
+        <p class="subtitle">Clear, neutral entries across Political Theory, Indian Polity, Comparative Politics, and International Relations.</p>
+      </div>
+      <div class="header-actions">
+        <span id="term-count" class="count-badge" aria-live="polite">Loading…</span>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Toggle dark mode" title="Toggle light/dark theme">
+          <span id="theme-icon" aria-hidden="true">☾</span>
+          <span id="theme-label">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <section class="controls-panel" aria-label="Search and filters">
+      <div class="search-row">
+        <label for="search-input" class="sr-only">Search political science terms</label>
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Search terms, definitions, or examples… (press /)"
+            autocomplete="off"
+          >
+          <button type="button" id="clear-search" class="btn-ghost hidden" aria-label="Clear search">Clear</button>
+        </div>
+
+        <div class="category-box">
+          <label for="category-select" class="sr-only">Filter by category</label>
+          <select id="category-select">
+            <option value="all">All Categories</option>
+          </select>
+        </div>
+      </div>
+
+      <nav class="az-bar" id="az-bar" aria-label="Filter by starting letter"></nav>
+    </section>
+
+    <div id="load-fallback" class="notice-banner hidden" role="alert">
+      <p>
+        Could not automatically load <code>data/terms.json</code> (browsers restrict <code>fetch()</code> when opening
+        <code>index.html</code> directly via <code>file://</code>). Serve the folder with a local web server,
+        or select <code>data/terms.json</code> manually:
+      </p>
+      <label class="file-upload-btn">
+        Choose <code>terms.json</code>
+        <input type="file" id="json-file-input" accept=".json,application/json">
+      </label>
+    </div>
+
+    <div class="workspace-grid">
+      <section class="results-column" aria-label="Term list">
+        <div class="results-header">
+          <h2 id="results-heading">A–Z Terms</h2>
+          <button type="button" id="reset-filters-inline" class="btn-link hidden">Reset filters</button>
+        </div>
+
+        <div id="no-results" class="empty-state hidden">
+          <p class="empty-title">No matching terms found</p>
+          <p class="empty-hint">Try another search keyword, letter, or category filter.</p>
+          <button type="button" id="reset-filters-btn" class="btn-primary">Reset all filters</button>
+        </div>
+
+        <div id="term-list" class="term-list" role="list"></div>
+      </section>
+
+      <aside class="detail-column" id="detail-column" aria-label="Term details">
+        <div id="detail-placeholder" class="detail-placeholder">
+          <p class="eyebrow">Ready to Explore</p>
+          <h2>Select a term to read its entry</h2>
+          <p>Tap or click any concept in the A–Z list to view its definition, detailed explanation, examples, and connected topics.</p>
+          <div class="placeholder-categories">
+            <h3>Jump to a Category</h3>
+            <div id="quick-categories" class="quick-categories"></div>
+          </div>
+        </div>
+
+        <article id="detail-card" class="detail-card hidden" aria-live="polite">
+          <div class="detail-toolbar">
+            <button type="button" id="back-to-list" class="btn-secondary mobile-only">← Back to list</button>
+            <div class="detail-meta-row">
+              <span id="detail-category" class="category-tag"></span>
+              <span id="detail-type-badge" class="type-tag hidden">Major Thinker</span>
+            </div>
+            <button type="button" id="copy-link-btn" class="btn-secondary btn-compact" aria-label="Copy link to this entry">Copy link</button>
+          </div>
+
+          <h2 id="detail-term" class="detail-title"></h2>
+          <p id="detail-fullname" class="detail-fullname hidden"></p>
+          <p id="detail-short" class="detail-short"></p>
+
+          <section id="section-explanation" class="detail-section">
+            <h3>Detailed Explanation</h3>
+            <p id="detail-explanation"></p>
+          </section>
+
+          <section id="section-thinker-ideas" class="detail-section hidden">
+            <h3>Major Political Ideas &amp; Theories</h3>
+            <p id="detail-thinker-ideas"></p>
+          </section>
+
+          <section id="section-thinker-concepts" class="detail-section hidden">
+            <h3>Important Concepts</h3>
+            <div id="detail-thinker-concepts" class="related-list"></div>
+          </section>
+
+          <section id="section-thinker-works" class="detail-section hidden">
+            <h3>Major Books &amp; Writings</h3>
+            <ul id="detail-thinker-works" class="sources-list"></ul>
+          </section>
+
+          <section id="section-thinker-contribution" class="detail-section hidden">
+            <h3>Contribution to Political Science</h3>
+            <p id="detail-thinker-contribution"></p>
+          </section>
+
+          <section id="section-example" class="detail-section">
+            <h3>Example</h3>
+            <p id="detail-example" class="example-box"></p>
+          </section>
+
+          <section id="section-related" class="detail-section">
+            <h3>Related Terms</h3>
+            <div id="detail-related" class="related-list"></div>
+          </section>
+
+          <section class="detail-section">
+            <h3>Sources</h3>
+            <ul id="detail-sources" class="sources-list"></ul>
+          </section>
+        </article>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Entries stored in <code>data/terms.json</code>. Plain HTML, CSS, and JavaScript.</p>
+      <p class="footer-tip">Tip: Press <code>/</code> to search, <code>Esc</code> to clear or go back.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
